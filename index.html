@@ -4,420 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Low Jun Wei // Player Profile</title>
-  <style>
-    :root {
-      --bg: #0a0b10;
-      --bg-grid: rgba(255, 102, 170, 0.05);
-      --panel: #131522;
-      --panel-2: #191c2e;
-      --border: rgba(255, 255, 255, 0.08);
-      --pink: #ff66aa;
-      --pink-glow: rgba(255, 102, 170, 0.35);
-      --cyan: #38e8ff;
-      --gold: #ffd166;
-      --text: #f3f4fa;
-      --muted: #9aa1bc;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      min-height: 100vh;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(255, 102, 170, 0.14), transparent 38%),
-        radial-gradient(circle at 85% 80%, rgba(56, 232, 255, 0.11), transparent 40%),
-        linear-gradient(var(--bg-grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    main {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 28px 18px 64px;
-    }
-
-    /* Top HUD Bar */
-    .hud-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 16px;
-      background: rgba(19, 21, 34, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      backdrop-filter: blur(8px);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
-
-    .hud-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .pulse-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--pink);
-      box-shadow: 0 0 10px var(--pink);
-      animation: beat 1.1s infinite ease-in-out;
-    }
-
-    @keyframes beat {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.65; }
-    }
-
-    .hud-stats {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .hud-stats span strong {
-      color: var(--cyan);
-    }
-
-    /* Hero Card */
-    .hero {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 24px;
-      align-items: center;
-      padding: 28px;
-      background: linear-gradient(145deg, var(--panel), var(--panel-2));
-      border: 1px solid rgba(255, 102, 170, 0.25);
-      border-radius: 20px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 102, 170, 0.14);
-      border: 1px solid rgba(255, 102, 170, 0.4);
-      color: var(--pink);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 6vw, 3.1rem);
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-
-    h1 .accent {
-      color: var(--pink);
-      text-shadow: 0 0 22px var(--pink-glow);
-    }
-
-    .intro {
-      color: var(--muted);
-      font-size: 1.02rem;
-      max-width: 48ch;
-    }
-
-    .player-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .chip {
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      font-size: 0.84rem;
-      color: var(--text);
-    }
-
-    .chip span {
-      color: var(--cyan);
-      font-weight: 600;
-    }
-
-    /* Interactive osu! Hit Circle */
-    .osu-pad {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 18px;
-      background: rgba(10, 11, 16, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      min-width: 150px;
-      user-select: none;
-    }
-
-    .circle-stage {
-      position: relative;
-      width: 96px;
-      height: 96px;
-      display: grid;
-      place-items: center;
-    }
-
-    .approach-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 3px solid var(--cyan);
-      opacity: 0.75;
-      pointer-events: none;
-      animation: approach 1.4s infinite ease-out;
-    }
-
-    @keyframes approach {
-      0% { transform: scale(1.28); opacity: 0.15; }
-      75% { opacity: 0.9; }
-      100% { transform: scale(0.84); opacity: 0; }
-    }
-
-    .hit-circle {
-      position: relative;
-      width: 74px;
-      height: 74px;
-      border-radius: 50%;
-      border: 4px solid #ffffff;
-      background: radial-gradient(circle at 32% 30%, #ff94c6, var(--pink) 65%, #c72a76);
-      box-shadow: 0 0 24px var(--pink-glow), inset 0 0 12px rgba(255, 255, 255, 0.35);
-      color: #ffffff;
-      font-size: 1.6rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.08s ease, box-shadow 0.12s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .hit-circle:hover {
-      box-shadow: 0 0 32px rgba(255, 102, 170, 0.65), inset 0 0 14px rgba(255, 255, 255, 0.45);
-    }
-
-    .hit-circle:active,
-    .hit-circle.hit {
-      transform: scale(0.9);
-    }
-
-    .judge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--gold);
-      min-height: 1.2em;
-    }
-
-    .osu-hint {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    /* Standard Sections (also styles buddy notes pasted at bottom!) */
-    section {
-      margin-top: 28px;
-      padding: 22px 24px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-    }
-
-    section h2 {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.15rem;
-      color: var(--pink);
-      margin-bottom: 14px;
-      letter-spacing: 0.01em;
-    }
-
-    section h2::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
-      flex-shrink: 0;
-    }
-
-    section p {
-      color: var(--muted);
-    }
-
-    /* Beatmap Cards (3 things I'm learning) */
-    .beatmaps {
-      list-style: none;
-      display: grid;
-      gap: 12px;
-    }
-
-    .beatmap-card {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 15px 16px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--pink);
-      border-radius: 12px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .beatmap-card:hover {
-      transform: translateX(4px);
-      border-color: rgba(56, 232, 255, 0.45);
-      border-left-color: var(--cyan);
-    }
-
-    .beatmap-title {
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-
-    .beatmap-desc {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .diff-badge {
-      flex-shrink: 0;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: rgba(56, 232, 255, 0.12);
-      color: var(--cyan);
-      border: 1px solid rgba(56, 232, 255, 0.35);
-    }
-
-    .diff-badge.pink {
-      background: rgba(255, 102, 170, 0.14);
-      color: var(--pink);
-      border-color: rgba(255, 102, 170, 0.35);
-    }
-
-    .diff-badge.gold {
-      background: rgba(255, 209, 102, 0.14);
-      color: var(--gold);
-      border-color: rgba(255, 209, 102, 0.35);
-    }
-
-    /* Links */
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 22px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: #0a0b10;
-      background: linear-gradient(135deg, var(--pink), #ff89be);
-      box-shadow: 0 6px 20px var(--pink-glow);
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .btn:hover,
-    .btn:focus-visible {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-      outline: none;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: none;
-    }
-
-    .btn-ghost:hover,
-    .btn-ghost:focus-visible {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    /* Rhythm Equalizer Footer */
-    .eq-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 4px;
-      height: 18px;
-      margin-top: 28px;
-      justify-content: center;
-      opacity: 0.7;
-    }
-
-    .eq-bars span {
-      width: 4px;
-      border-radius: 999px;
-      background: linear-gradient(to top, var(--pink), var(--cyan));
-      animation: eq 0.9s infinite ease-in-out alternate;
-    }
-
-    .eq-bars span:nth-child(2) { animation-delay: 0.15s; }
-    .eq-bars span:nth-child(3) { animation-delay: 0.35s; }
-    .eq-bars span:nth-child(4) { animation-delay: 0.2s; }
-    .eq-bars span:nth-child(5) { animation-delay: 0.45s; }
-
-    @keyframes eq {
-      from { height: 4px; }
-      to { height: 18px; }
-    }
-
-    @media (max-width: 640px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 22px 18px;
-      }
-
-      .osu-pad {
-        flex-direction: row;
-        justify-content: space-between;
-        width: 100%;
-      }
-
-      .beatmap-card {
-        flex-direction: column;
-        gap: 8px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
@@ -439,12 +26,12 @@
         <h1>Hi, I'm <span class="accent">Low Jun Wei</span></h1>
         <p class="intro">
           Currently studying software engineering and taking things one commit at a time.
-          Still figuring out what clicks in tech, so mostly I'm gaming, clicking circles in osu!, and seeing where this goes.
+          Still figuring out what clicks in tech, so mostly I'm hitting the gym, clicking circles in osu!, and playing Umamusume.
         </p>
         <div class="player-meta">
           <div class="chip">Class: <span>SE Student</span></div>
           <div class="chip">Main Game: <span>osu!</span></div>
-          <div class="chip">Status: <span>Grinding</span></div>
+          <div class="chip">Side Quests: <span>Gym &amp; Umamusume</span></div>
         </div>
       </div>
 
@@ -488,6 +75,26 @@
     </section>
 
     <section>
+      <h2>Hobbies &amp; Side Quests</h2>
+      <ul class="beatmaps">
+        <li class="beatmap-card">
+          <div>
+            <div class="beatmap-title">Gym</div>
+            <div class="beatmap-desc">Lifting weights, staying consistent, and keeping the IRL stamina bar up outside of coding and gaming.</div>
+          </div>
+          <span class="diff-badge emerald">IRL // STR + STA</span>
+        </li>
+        <li class="beatmap-card">
+          <div>
+            <div class="beatmap-title">Umamusume: Pretty Derby</div>
+            <div class="beatmap-desc">Training runs, chasing good sparks, and hoping race-day RNG cooperates.</div>
+          </div>
+          <span class="diff-badge pink">TRAINING // TURF</span>
+        </li>
+      </ul>
+    </section>
+
+    <section>
       <h2>Find me</h2>
       <div class="links">
         <a class="btn" href="https://github.com/JWlow0888" target="_blank" rel="noopener noreferrer">GitHub // JWlow0888</a>
@@ -502,26 +109,6 @@
     </div>
   </main>
 
-  <script>
-    (function () {
-      const btn = document.getElementById("hitBtn");
-      const comboEl = document.getElementById("combo");
-      const judgeEl = document.getElementById("judgeText");
-      const judgments = ["300!", "300!", "MAX 300!", "GEKI!"];
-      let combo = 0;
-      let num = 1;
-
-      btn.addEventListener("click", function () {
-        combo += 1;
-        num = (num % 4) + 1;
-        btn.textContent = String(num);
-        comboEl.textContent = combo + "x";
-        judgeEl.textContent = judgments[combo % judgments.length];
-        btn.classList.remove("hit");
-        void btn.offsetWidth;
-        btn.classList.add("hit");
-      });
-    })();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
