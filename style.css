@@ -9,6 +9,7 @@
   --cyan: #38e8ff;
   --gold: #ffd166;
   --emerald: #4ade80;
+  --danger: #ff4d6d;
   --text: #f3f4fa;
   --muted: #9aa1bc;
 }
@@ -164,7 +165,7 @@ h1 .accent {
   background: rgba(10, 11, 16, 0.65);
   border: 1px solid var(--border);
   border-radius: 16px;
-  min-width: 150px;
+  min-width: 158px;
   user-select: none;
 }
 
@@ -204,6 +205,7 @@ h1 .accent {
   font-size: 1.6rem;
   font-weight: 800;
   cursor: pointer;
+  touch-action: manipulation;
   transition: transform 0.08s ease, box-shadow 0.12s ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -330,6 +332,186 @@ section p {
   border-color: rgba(74, 222, 128, 0.35);
 }
 
+/* Mini osu! Playfield */
+.minigame-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.minigame-header h2 {
+  margin-bottom: 0;
+}
+
+.key-indicators {
+  display: flex;
+  gap: 6px;
+}
+
+.key-cap {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: transform 0.08s ease, background 0.08s ease, color 0.08s ease, border-color 0.08s ease;
+}
+
+.key-cap.active {
+  transform: translateY(2px) scale(0.95);
+  background: var(--pink);
+  border-color: #ffffff;
+  color: #0a0b10;
+  box-shadow: 0 0 14px var(--pink-glow);
+}
+
+.minigame-sub {
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+
+.minigame-sub strong {
+  color: var(--cyan);
+}
+
+.game-hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px;
+  margin-bottom: 12px;
+  background: rgba(10, 11, 16, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.game-hud strong {
+  color: var(--text);
+}
+
+.playfield {
+  position: relative;
+  height: 310px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at center, rgba(255, 102, 170, 0.08), transparent 65%),
+    #090a0f;
+  border: 1px solid rgba(56, 232, 255, 0.25);
+  overflow: hidden;
+  user-select: none;
+  touch-action: manipulation;
+  cursor: crosshair;
+  outline: none;
+}
+
+.playfield:focus-visible {
+  border-color: var(--pink);
+}
+
+.playfield-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(9, 10, 15, 0.86);
+  backdrop-filter: blur(4px);
+}
+
+.playfield-overlay.hidden {
+  display: none;
+}
+
+.overlay-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.overlay-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.game-node {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  margin-top: -32px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.game-approach {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--cyan);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.game-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background: radial-gradient(circle at 32% 30%, #ff94c6, var(--pink) 65%, #c72a76);
+  box-shadow: 0 0 18px var(--pink-glow);
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.game-node.alt .game-circle {
+  background: radial-gradient(circle at 32% 30%, #8ff3ff, #15b8d4 65%, #0a7490);
+  box-shadow: 0 0 18px rgba(56, 232, 255, 0.45);
+}
+
+.game-judge {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  font-weight: 800;
+  pointer-events: none;
+  animation: pop-judge 0.55s ease-out forwards;
+}
+
+.game-judge.j300 { color: var(--cyan); }
+.game-judge.j100 { color: var(--emerald); }
+.game-judge.j50 { color: var(--gold); }
+.game-judge.jmiss { color: var(--danger); }
+
+@keyframes pop-judge {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.9); }
+  100% { opacity: 0; transform: translate(-50%, -90%) scale(1.15); }
+}
+
 /* Links */
 .links {
   display: flex;
@@ -342,6 +524,7 @@ section p {
   align-items: center;
   gap: 8px;
   padding: 11px 22px;
+  border: none;
   border-radius: 999px;
   text-decoration: none;
   font-weight: 700;
@@ -349,6 +532,7 @@ section p {
   color: #0a0b10;
   background: linear-gradient(135deg, var(--pink), #ff89be);
   box-shadow: 0 6px 20px var(--pink-glow);
+  cursor: pointer;
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 
@@ -415,5 +599,9 @@ section p {
   .beatmap-card {
     flex-direction: column;
     gap: 8px;
+  }
+
+  .playfield {
+    height: 260px;
   }
 }

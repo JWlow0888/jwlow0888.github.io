@@ -15,7 +15,7 @@
       </div>
       <div class="hud-stats">
         <span>COMBO: <strong id="combo">0x</strong></span>
-        <span>ACC: <strong>100.00%</strong></span>
+        <span>ACC: <strong id="acc">100.00%</strong></span>
         <span>MODE: <strong>osu!std</strong></span>
       </div>
     </div>
@@ -41,8 +41,8 @@
           <button class="hit-circle" id="hitBtn" type="button" aria-label="Click osu hit circle">1</button>
         </div>
         <div>
-          <div class="judge" id="judgeText">CLICK THE CIRCLE</div>
-          <div class="osu-hint">Mini combo counter</div>
+          <div class="judge" id="judgeText">CLICK OR Z / X</div>
+          <div class="osu-hint">Quick combo counter</div>
         </div>
       </div>
     </header>
@@ -92,6 +92,31 @@
           <span class="diff-badge pink">TRAINING // TURF</span>
         </li>
       </ul>
+    </section>
+
+    <section class="minigame-section">
+      <div class="minigame-header">
+        <h2>Mini osu! // Aim &amp; Tap</h2>
+        <div class="key-indicators" aria-label="Keyboard input indicators">
+          <span class="key-cap" id="keyZ">Z</span>
+          <span class="key-cap" id="keyX">X</span>
+        </div>
+      </div>
+      <p class="minigame-sub">Hover over a circle and press <strong>Z</strong> or <strong>X</strong> (or click/tap directly). Survive 20 seconds without choking!</p>
+
+      <div class="game-hud">
+        <span>SCORE: <strong id="gameScore">000000</strong></span>
+        <span>TIME: <strong id="gameTime">20.0s</strong></span>
+        <span>BEST: <strong id="gameBest">0</strong></span>
+      </div>
+
+      <div class="playfield" id="playfield" tabindex="0" aria-label="Mini osu playfield">
+        <div class="playfield-overlay" id="playfieldOverlay">
+          <div class="overlay-title" id="overlayTitle">READY TO PLAY?</div>
+          <div class="overlay-desc" id="overlayDesc">20s warm-up round • Mouse + Z/X or Tap</div>
+          <button class="btn" id="startGameBtn" type="button">Start Map</button>
+        </div>
+      </div>
     </section>
 
     <section>
