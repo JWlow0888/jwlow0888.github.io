@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="osu">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,6 +17,11 @@
         <span>COMBO: <strong id="combo">0x</strong></span>
         <span>ACC: <strong id="acc">100.00%</strong></span>
         <span>MODE: <strong>osu!std</strong></span>
+      </div>
+      <div class="theme-switcher" role="group" aria-label="Theme switcher">
+        <button class="theme-btn active" type="button" data-theme-target="osu">osu! Neon</button>
+        <button class="theme-btn" type="button" data-theme-target="terminal">Terminal</button>
+        <button class="theme-btn" type="button" data-theme-target="umamusume">Uma Turf</button>
       </div>
     </div>
 
@@ -87,7 +92,13 @@
         <li class="beatmap-card">
           <div>
             <div class="beatmap-title">Umamusume: Pretty Derby</div>
-            <div class="beatmap-desc">Training runs, chasing good sparks, and hoping race-day RNG cooperates.</div>
+            <div class="beatmap-desc">Training runs, chasing good sparks, and listening to the VA vocal live tracks.</div>
+            <div class="song-links">
+              <a class="song-chip" href="https://www.youtube.com/results?search_query=Umamusume+Umapyoi+Densetsu" target="_blank" rel="noopener noreferrer">♪ Umapyoi Densetsu</a>
+              <a class="song-chip" href="https://www.youtube.com/results?search_query=Umamusume+GIRLS+LEGEND+U" target="_blank" rel="noopener noreferrer">♪ GIRLS' LEGEND U</a>
+              <a class="song-chip" href="https://www.youtube.com/results?search_query=Umamusume+Make+debut" target="_blank" rel="noopener noreferrer">♪ Make debut!</a>
+              <a class="song-chip" href="https://www.youtube.com/@UMAMUSUME_official" target="_blank" rel="noopener noreferrer">▶ Official Channel</a>
+            </div>
           </div>
           <span class="diff-badge pink">TRAINING // TURF</span>
         </li>
@@ -97,12 +108,22 @@
     <section class="minigame-section">
       <div class="minigame-header">
         <h2>Mini osu! // Aim &amp; Tap</h2>
-        <div class="key-indicators" aria-label="Keyboard input indicators">
-          <span class="key-cap" id="keyZ">Z</span>
-          <span class="key-cap" id="keyX">X</span>
+        <div class="minigame-tools">
+          <button class="tool-btn" id="muteBtn" type="button" aria-pressed="false">🔊 SFX: ON</button>
+          <div class="key-indicators" aria-label="Keyboard input indicators">
+            <span class="key-cap" id="keyZ">Z</span>
+            <span class="key-cap" id="keyX">X</span>
+          </div>
         </div>
       </div>
-      <p class="minigame-sub">Hover over a circle and press <strong>Z</strong> or <strong>X</strong> (or click/tap directly). Survive 20 seconds without choking!</p>
+      <p class="minigame-sub">Hover over a circle and press <strong>Z</strong> or <strong>X</strong> (or click/tap directly). Pick a difficulty or try Stream Practice!</p>
+
+      <div class="mode-bar" role="group" aria-label="Difficulty modes">
+        <button class="mode-btn" type="button" data-mode="easy">Easy</button>
+        <button class="mode-btn active" type="button" data-mode="normal">Normal</button>
+        <button class="mode-btn" type="button" data-mode="insane">Insane</button>
+        <button class="mode-btn" type="button" data-mode="stream">Stream Practice</button>
+      </div>
 
       <div class="game-hud">
         <span>SCORE: <strong id="gameScore">000000</strong></span>
@@ -111,11 +132,25 @@
       </div>
 
       <div class="playfield" id="playfield" tabindex="0" aria-label="Mini osu playfield">
+        <canvas class="trail-canvas" id="trailCanvas" aria-hidden="true"></canvas>
         <div class="playfield-overlay" id="playfieldOverlay">
           <div class="overlay-title" id="overlayTitle">READY TO PLAY?</div>
-          <div class="overlay-desc" id="overlayDesc">20s warm-up round • Mouse + Z/X or Tap</div>
+          <div class="overlay-desc" id="overlayDesc">20s Normal round • Mouse + Z/X or Tap</div>
           <button class="btn" id="startGameBtn" type="button">Start Map</button>
         </div>
+      </div>
+
+      <div class="achievements-wrap">
+        <div class="achievements-label">Achievements (<span id="achCount">0</span>/6)</div>
+        <div class="achievements-grid" id="achievementsList"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects // GitHub Repos</h2>
+      <p class="section-sub">Auto-synced from <a class="inline-link" href="https://github.com/JWlow0888" target="_blank" rel="noopener noreferrer">github.com/JWlow0888</a></p>
+      <div class="projects-grid" id="projectsList">
+        <div class="project-loading">Loading repositories...</div>
       </div>
     </section>
 
@@ -133,6 +168,8 @@
       <span></span><span></span><span></span><span></span><span></span>
     </div>
   </main>
+
+  <div class="ach-toast" id="achToast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
